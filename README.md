@@ -7,11 +7,91 @@
 *An HTML-first AI presentation & interactive 3D spatial-stage Agent Skill that compiles into 100% natively editable PPTX files — verified pixel-by-pixel in PowerPoint / WPS.*
 
 [![Version](https://img.shields.io/badge/version-v0.5.0-2563EB.svg)](#)
-[![License](https://img.shields.io/badge/license-MIT-10B981.svg)](#license)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Claude_Code_%7C_Codex_%7C_Antigravity-F59E0B.svg)](#快速安装)
+[![License](https://img.shields.io/badge/license-MIT-10B981.svg)](#开源协议)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-豆包桌面端_%7C_Claude_Code_%7C_Codex_%7C_Antigravity-F59E0B.svg)](#一分钟上手直接发给你的-agent)
 [![3D Engine](https://img.shields.io/badge/3D_Stage-Offline_Three.js-8B5CF6.svg)](#六大真-3d-空间舞台载体)
 
 </div>
+
+---
+
+## 一分钟上手：直接发给你的 Agent
+
+不会敲命令行也没关系！直接把下面对应的**一句话指令**复制发给你的桌面 Agent（**豆包桌面端 / Antigravity / Claude Code / Codex**），它会自动帮你装好 `cat-ppt`。
+
+### 方式 A：发给 Agent 一键安装（最简单，推荐）
+
+直接复制下面整段话发给你的 Agent：
+
+```text
+请帮我安装开源 PPT 制作技能 cat-ppt：
+1. 克隆仓库 https://github.com/pyjeff/cat-ppt.git 到我的本地 Agent 技能目录（如 ~/.agents/skills/cat-ppt、~/.claude/skills/cat-ppt、~/.codex/skills/cat-ppt 或豆包桌面端技能目录）；
+2. 在 cat-ppt 目录内执行 npm install 安装依赖（如果本机缺少 Node.js 请先提示我）；
+3. 读取 cat-ppt/SKILL.md，确认技能已成功加载并告诉我如何开始制作第一套 PPT。
+```
+
+### 方式 B：豆包桌面客户端图形界面导入（零代码，适合老师与职场用户）
+
+1. 在本仓库页面点击右上角绿色 **`Code` → `Download ZIP`**（或前往 `Releases` 下载打包好的 `.zip`）并解压；
+2. 打开 **豆包电脑客户端** → 左侧栏进入 **「技能 · 连接器 · 伙伴」→「我的技能」→「新建 / 上传技能」**；
+3. 将包含 `SKILL.md` 的 `cat-ppt` 文件夹拖入上传并激活；
+4. 回到对话框，直接拖入教案 / Word / PDF 或发送下方场景提示词即可调用！
+
+> 开发者手动安装（终端 3 行命令）：
+> ```bash
+> git clone https://github.com/pyjeff/cat-ppt.git
+> cd cat-ppt && npm install
+> ```
+> 再将 `cat-ppt` 文件夹放到 `~/.agents/skills/`、`~/.claude/skills/` 或 `~/.codex/skills/` 即可。
+
+---
+
+## 开箱即用：6 大高频场景提示词（复制即用）
+
+安装完成后，直接把下面的话发给你的 Agent（按需替换括号里的主题或直接拖入附件）：
+
+### 1. 老师备课：扔一份教案，做出「3D 立体翻页书 + 可编辑 PPTX」
+```text
+用 cat-ppt 技能，根据我上传的这份教案制作完整课堂课件：
+- 请使用「真 3D 空间舞台（立体翻页书）」+ 原生可编辑 PPTX 双交付；
+- 先给我出 3 套不同画风的封面三选一和逐页教学大纲，我拍板后再做整套；
+- 保留教案里的重难点、易混辨析和课堂互动游戏。
+```
+
+### 2. 职场汇报：扔一份 Word / PDF 年报，做高管级「去模板味」汇报
+```text
+用 cat-ppt 技能，读取这份文档制作一份 12 页季度/年度管理层汇报 PPT：
+- 选用「母图混合排版」模式，彻底去卡片化，封面先给我 3 个方向选；
+- 所有核心数据必须做成原生可改数的图表，最终导出 100% 可编辑的 .pptx 并做排版自检。
+```
+
+### 3. 科技 / 产品发布会：做「3D 博物馆爆炸拆解展台」
+```text
+用 cat-ppt 技能，以「[你的产品/芯片/设备名称]」为主题做一套发布会级演示：
+- 启用「真 3D 空间舞台 — 博物馆爆炸拆解展台」载体，支持 360° 拖拽、实时工程引线与单层透视聚焦；
+- 先出 3 张高清封面方案和分幕大纲让我确认。
+```
+
+### 4. 文旅推介 / 地理生态：做「3D 微缩切面沙盘」
+```text
+用 cat-ppt 技能，为「[景区/城市/地理工程名称]」制作一套文旅/科普演示：
+- 启用「真 3D 空间舞台 — 微缩切面沙盘」载体，加入交互滑块或昼夜切换体验；
+- 同步生成可在 PowerPoint / WPS 中自由改字拖动的原生 .pptx。
+```
+
+### 5. 翻新旧 PPT：拯救老土旧稿，保留素材一键焕新
+```text
+用 cat-ppt 技能帮我翻新这份旧 PPT：
+- 先拆解原稿里的文字、数据和可用实拍图，重排成有故事感的新大纲；
+- 给我出 3 套全新视觉风格的封面三选一，选定后重做成高审美可编辑 .pptx。
+```
+
+### 6. 小红书 / 公众号图文：一键出高清 3:4 知识卡片组
+```text
+用 cat-ppt 技能，围绕「[你的主题]」制作一套 8 页 3:4 竖版小红书知识图文：
+- 封面三选一定调，内页清爽高审美、手机缩略图一眼可读；
+- 完成后直接帮我导出高清 PNG 图片包。
+```
 
 ---
 
@@ -29,17 +109,14 @@
 
 ## 核心亮点
 
-### 1. 多源文档导入 & 四维乘法公式
-直接丢给它 **Word 教案、PDF 报告、Excel 数据、Markdown 讲稿或旧 `.pptx`**，`scripts/ingest.py` 自动解析为结构化知识底座，提炼核心论点、因果链与常见认知误区，再通过 Storytelling 重排为「开场悬念 → 分幕推进 → 冲突质证 → 顿悟 → 迁移收束」。
-
-### 2. 三轨高审美路线（淘汰弱审美纯代码模板）
+### 1. 三轨高审美路线（淘汰弱审美纯代码模板）
 | 路线 | 工作方式 | 适用场景 |
 | :--- | :--- | :--- |
 | **母图混合排版（Hybrid）** | 封面三选一锁定 `style_dna` + 关键页主视觉 / 透明 Morph 物件 + 杂志级去卡片化排版 + 原生可改数图表 | 年度汇报、季度复盘、咨询诊断、学术答辩 |
 | **设计稿先行（Design-First）** | 逐页生成整页绘本/画册级设计稿 → 确认 → 拆解净板与透明物件 → 高保真可编辑还原 | 品牌发布会、路演 BP、文旅画册、人物叙事 |
 | **真 3D 空间舞台（3D Spatial Stage）** | 离线 Three.js 六大 3D 舞台 + 精细多部件建模 + 透明立牌 + 先猜后验实验 + 无字底板双轨导出可编辑 PPTX | 公开课、K12/STEM 互动课件、科技硬件拆解、文旅沙盘 |
 
-### 3. 六大真 3D 空间舞台载体（内置于 `engine/popup3d.js`，100% 离线 `file://` 可运行）
+### 2. 六大真 3D 空间舞台载体（内置于 `engine/popup3d.js`，100% 离线 `file://` 可运行）
 1. **3D 立体翻页书（`createSculptedBook`）**：双拱曲面精装书 + 24 段柔性弯曲真纸翻页 + 纸雕/黏土立牌弹起（语文绘本、物理科普、古建文化）。
 2. **博物馆爆炸拆解展台（`createExplodedPedestal`）**：360° 环视拆解 + 实时 3D 工程引线 + 单层 X 光透视虚化（AI GPU 芯片、硬件发布、器官解剖）。
 3. **微缩切面沙盘（`createIsometricDiorama`）**：三层可展开地质剖面 + 实时水位/粒子滑块交互（都江堰水利、地理生态、城市规划）。
@@ -47,7 +124,7 @@
 5. **NASA 卫星 3D 地球与飞线网络（`createGlobeNetwork`）**：离线真实 NASA 卫星海陆夜景 + 菲涅尔大气 + 洲际 3D 贝塞尔光弧（丝路光缆、全球出海业务）。
 6. **暗室物理光学实验工作台（`createLabWorkbench`）**：光学面包板 + 实时物理公式驱动（三棱镜七彩色散、41.8° 全反射、凸透镜成像光路）。
 
-### 4. 为什么导出的 PPTX 能 100% 原生编辑？
+### 3. 为什么导出的 PPTX 能 100% 原生编辑？
 
 ```mermaid
 flowchart LR
@@ -61,29 +138,20 @@ flowchart LR
 
 ---
 
-## 快速安装
+## 各平台适配现状与环境要求
 
-### 1. 克隆仓库并安装依赖
+| 桌面 Agent 平台 | 支持状态 | 生图方式 | 本地导出 `.pptx` 要求 |
+| :--- | :---: | :--- | :--- |
+| **Antigravity** | 原生完整支持 | 内置 Nano Banana / Codex CLI | Node.js 18+ & 本机 Chrome/Edge |
+| **Claude Code / Codex** | 原生完整支持 | Codex CLI / MCP 生图工具 | Node.js 18+ & 本机 Chrome/Edge |
+| **豆包桌面 Agent / 工作台** | 支持导入运行（持续优化中） | 建议直接调用豆包内置生图工具 | 如需 `html2pptx.mjs` 导出 `.pptx`，本机需具备 Node.js 18+ 与浏览器 |
 
-```bash
-git clone https://github.com/pyjeff/cat-ppt.git
-cd cat-ppt
-npm install
-```
-
-> 环境要求：Node.js 18+、本机已安装 Chrome / Edge（供 Playwright 无头渲染）、Python 3.9+（供多源文档解析与图片透明抠图）。如需双端像素比对验收，建议在装有 PowerPoint 或 WPS 的 Windows 环境运行 `compare.mjs`。
-
-### 2. 挂载为 Agent Skill
-
-将整个 `cat-ppt` 目录放到你所用 AI 编程助手的技能目录中即可自动识别（触发词：`做PPT`、`做课件`、`翻新旧PPT`、`3D立体书`、`3D展台` 等）：
-
-- **Antigravity / 通用 `.agents`**：放入 `~/.agents/skills/cat-ppt` 或项目 `.agents/skills.json`
-- **Claude Code**：放入 `~/.claude/skills/cat-ppt`
-- **Codex CLI**：放入 `~/.codex/skills/cat-ppt`
+> - **关于 `compare.mjs` 真机验收**：仅在安装了 PowerPoint 或 WPS 的 Windows 电脑上生效；macOS 或无 Office 环境可正常生成网页与 `.pptx`，自动跳过像素比对步即可。
+> - **环境准备**：Node.js 18+、本机 Chrome / Edge、Python 3.9+（用于多源文档解析与透明抠图）。
 
 ---
 
-## 常用工作流命令
+## 常用 CLI 工作流命令（开发者参考）
 
 ```bash
 # 1. 多源文档导入（Word / PDF / Excel / 旧 PPT → 结构化知识底座）
@@ -102,7 +170,7 @@ node scripts/render.mjs <deck目录>/index.html <deck目录>/_shots --sheet
 # 5. 一键编译为 100% 原生可编辑 PPTX
 node scripts/html2pptx.mjs <deck目录>/index.html <deck目录>/成品.pptx
 
-# 6. 调用本机 PowerPoint / WPS 真实渲染并逐页像素比对验收
+# 6. 调用本机 PowerPoint / WPS 真实渲染并逐页像素比对验收（Windows）
 node scripts/compare.mjs <deck目录>/index.html <deck目录>/成品.pptx
 
 # 7. 可选：一键导出高清图文包（小红书 / 公众号）
