@@ -1,0 +1,25 @@
+/* nebula · 暗黑科技 · 适合：发布会、AI/科技产品、技术分享 */
+:root {
+  --bg: #0a0c16;
+  --surface: #151a2c;
+  --surface-2: #20263d;
+  --text-1: #f4f6ff;
+  --text-2: #b6bdd6;
+  --text-3: #6f7896;
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --accent-ink: #ffffff;
+  --line: #262d47;
+  --c3: #ff5fa2; --c4: #4ade80; --c5: #fbbf24; --c6: #6f7896;
+  --radius: 18px;
+  --shadow: 0 0 0 1px rgba(124, 92, 255, .25), 0 18px 40px rgba(0, 0, 0, .45);
+}
+/* 背景光晕：渐变会烘焙进 PPTX 底图，文字仍可编辑 */
+.slide {
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(124, 92, 255, .35), transparent 60%),
+    radial-gradient(700px 480px at -10% 110%, rgba(34, 211, 238, .22), transparent 60%),
+    var(--bg);
+}
+.t-kicker { color: var(--accent-2); }
+.card { border: 1px solid var(--line); }

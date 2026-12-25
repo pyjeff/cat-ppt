@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ppt-forge 页型库</title>
+<link rel="stylesheet" href="../engine/base.css">
+<link rel="stylesheet" id="theme" href="../engine/themes/paper.css">
+</head>
+<body>
+<!--
+  页型库：每个 <section class="slide" data-layout="..."> 是一种页型。
+  做新 deck 时复制需要的 section，替换文字和数据即可。
+  ?theme=nebula / ?theme=sprout 可切换主题预览。
+-->
+<div class="deck">
+
+  <!-- 01 封面 cover -->
+  <section class="slide" data-layout="cover">
+    <div class="pad" style="justify-content:center;">
+      <div class="stack" style="--gap:24px; max-width:900px;">
+        <div class="t-kicker" data-anim>PPT-FORGE · 页型库 v0.1</div>
+        <h1 class="t-display" data-anim>先写 HTML，<br>再变成可编辑的 PPT</h1>
+        <p class="t-lead" data-anim>一套页面，两种交付：浏览器放映，也能导出给 PowerPoint 继续改。</p>
+      </div>
+      <div class="row mt-auto" style="--gap:12px;">
+        <span class="pill">演示样稿</span>
+        <span class="pill soft">2026.11</span>
+      </div>
+    </div>
+    <aside class="notes">封面页：一句主标题 + 一句副标题，不超过两行。备注会写进 PPTX 的演讲者备注。</aside>
+  </section>
+
+  <!-- 02 目录 agenda -->
+  <section class="slide" data-layout="agenda">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">目录</div>
+        <h2 class="t-h1">今天讲四件事</h2>
+      </div>
+      <div class="grid-2 grow" style="--gap:24px 48px; align-content:center;">
+        <div class="row" style="--gap:20px;"><div class="badge">1</div><div class="stack" style="--gap:4px;"><div class="t-h3">为什么先做 HTML</div><div class="t-small">排版自由、动画丰富、浏览器即可放映</div></div></div>
+        <div class="row" style="--gap:20px;"><div class="badge">2</div><div class="stack" style="--gap:4px;"><div class="t-h3">怎么转成 PPTX</div><div class="t-small">文字、图片、图表都变成原生元素</div></div></div>
+        <div class="row" style="--gap:20px;"><div class="badge">3</div><div class="stack" style="--gap:4px;"><div class="t-h3">写法有哪些约束</div><div class="t-small">遵守几条规则，转换才稳定</div></div></div>
+        <div class="row" style="--gap:20px;"><div class="badge">4</div><div class="stack" style="--gap:4px;"><div class="t-h3">怎么检查质量</div><div class="t-small">自动查溢出，逐页截图核对</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 章节页 section -->
+  <section class="slide" data-layout="section" style="background:var(--accent);">
+    <div class="pad" style="justify-content:center;">
+      <div class="t-num" style="font-size:160px; color:var(--accent-ink); opacity:.35;">01</div>
+      <h2 class="t-display" style="color:var(--accent-ink);">为什么先做 HTML</h2>
+      <p class="t-lead" style="color:var(--accent-ink); opacity:.85; margin-top:16px;">设计自由度和交付格式，不必二选一</p>
+    </div>
+  </section>
+
+  <!-- 04 要点 + 配图 bullets-visual -->
+  <section class="slide" data-layout="bullets-visual">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">核心观点</div>
+        <h2 class="t-h1">浏览器负责排版，转换器负责翻译</h2>
+      </div>
+      <div class="split grow">
+        <ul class="list">
+          <li><b>排版交给浏览器：</b>Flex、Grid、字体渲染都由浏览器算好</li>
+          <li><b>位置逐个读取：</b>每个文字、图片的坐标和样式都量出来</li>
+          <li><b>原生元素重建：</b>在 PPTX 里生成同位置的文本框和图片</li>
+          <li><b>复杂效果烘焙：</b>渐变、光晕等装饰合成到底图</li>
+        </ul>
+        <figure class="img-frame" style="--img-ratio:4/3;"><img src="demo-img/product.svg" alt="产品示意"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 数据大字 stats -->
+  <section class="slide" data-layout="stats">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">关键数字</div>
+        <h2 class="t-h1">一页只讲一组数字</h2>
+      </div>
+      <div class="grid-4 grow" style="align-items:center;">
+        <div class="stat"><div class="t-num">13<span class="unit">种</span></div><div class="t-h3">页型</div><div class="t-small">覆盖常见汇报和课件场景</div></div>
+        <div class="stat"><div class="t-num">3<span class="unit">套</span></div><div class="t-h3">主题</div><div class="t-small">改变量即可换风格</div></div>
+        <div class="stat"><div class="t-num">100<span class="unit">%</span></div><div class="t-h3">文字可编辑</div><div class="t-small">导出后在 PPT 里直接改</div></div>
+        <div class="stat"><div class="t-num">0<span class="unit">个</span></div><div class="t-h3">外部依赖</div><div class="t-small">离线打开，不连网</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 图表 + 解读 chart -->
+  <section class="slide" data-layout="chart">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">数据图表</div>
+        <h2 class="t-h1">第三季度增速明显加快</h2>
+      </div>
+      <div class="split wide-right grow" style="align-items:stretch;">
+        <div class="stack" style="--gap:20px; justify-content:center;">
+          <div class="card"><div class="t-h3">Q3 环比 +38%</div><div class="t-small">新渠道上线后，单季新增用户创新高</div></div>
+          <div class="card"><div class="t-h3">全年预计 96 万</div><div class="t-small">按当前增速，Q4 有望突破 30 万</div></div>
+        </div>
+        <div class="chart" data-chart='{"type":"bar","labels":["Q1","Q2","Q3","Q4(预)"],"series":[{"name":"新增用户","values":[14,16,22,30]},{"name":"去年同期","values":[10,12,13,15]}],"unit":"万"}'></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 对比 compare -->
+  <section class="slide" data-layout="compare">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">方案对比</div>
+        <h2 class="t-h1">两种导出方式各有用处</h2>
+      </div>
+      <div class="grid-2 grow">
+        <div class="card outline" style="gap:16px;">
+          <span class="pill soft">方式 A</span>
+          <div class="t-h2">可编辑版</div>
+          <ul class="list">
+            <li>文字、图片、图表都能改</li>
+            <li>复杂装饰合成进底图</li>
+            <li>适合还要修改的场合</li>
+          </ul>
+        </div>
+        <div class="card accent" style="gap:16px;">
+          <span class="pill" style="background:var(--accent-ink); color:var(--accent);">方式 B</span>
+          <div class="t-h2">图片版</div>
+          <div class="t-body">每页一张高清截图，样子和网页完全一致，但不能编辑。适合直接放映或发给别人看。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 时间线 timeline -->
+  <section class="slide" data-layout="timeline">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">推进计划</div>
+        <h2 class="t-h1">四步完成一套样品</h2>
+      </div>
+      <div class="grow" style="display:flex; align-items:center;">
+      <div class="timeline" style="width:100%;">
+        <div class="rail"></div>
+        <div class="node"><div class="dot"></div><div class="t-caption">第 1 步</div><div class="t-h3">确认需求</div><div class="t-small">主题、受众、页数、风格</div></div>
+        <div class="node"><div class="dot"></div><div class="t-caption">第 2 步</div><div class="t-h3">写出大纲</div><div class="t-small">逐页标题、要点、配图</div></div>
+        <div class="node"><div class="dot"></div><div class="t-caption">第 3 步</div><div class="t-h3">制作页面</div><div class="t-small">选页型，填内容，配素材</div></div>
+        <div class="node"><div class="dot"></div><div class="t-caption">第 4 步</div><div class="t-h3">检查导出</div><div class="t-small">自检、截图、转 PPTX</div></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 三卡片 cards-3 -->
+  <section class="slide" data-layout="cards-3">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">三个原则</div>
+        <h2 class="t-h1">写 HTML 时记住这三条</h2>
+      </div>
+      <div class="grow" style="display:flex; align-items:center;">
+      <div class="grid-3" style="width:100%;">
+        <div class="card raised" style="gap:18px; padding:36px 32px;"><div class="badge soft">字</div><div class="t-h3">文字放进文字元素</div><div class="t-body">不要用伪元素写文字，否则转换后会丢失。</div></div>
+        <div class="card raised" style="gap:18px; padding:36px 32px;"><div class="badge soft">图</div><div class="t-h3">图片放进图片框</div><div class="t-body">用固定比例的框控制裁切，换图不变形。</div></div>
+        <div class="card raised" style="gap:18px; padding:36px 32px;"><div class="badge soft">数</div><div class="t-h3">图表写成数据</div><div class="t-body">数据写进 JSON，两端各自画成原生图表。</div></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 全屏大图 image-bleed：照片+遮罩进底图，文字可编辑 -->
+  <section class="slide" data-layout="image-bleed">
+    <div class="bleed" data-pptx="raster"><img src="demo-img/landscape.svg" alt="风景"></div>
+    <div class="pad" style="justify-content:flex-end;">
+      <div class="stack" style="--gap:16px; max-width:640px;">
+        <div class="t-kicker" style="color:#ffd9a8;">全屏图片页</div>
+        <h2 class="t-h1" style="color:#ffffff;">让照片自己说话</h2>
+        <p class="t-body" style="color:rgba(255,255,255,.85);">照片和遮罩合成为底图，标题和正文仍是可编辑的文本框。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 金句 quote -->
+  <section class="slide" data-layout="quote">
+    <div class="pad center-all">
+      <div class="t-num t-accent" style="font-size:120px; line-height:.8;">“</div>
+      <p class="t-h1" style="max-width:960px; line-height:1.4;">好的演示不是把文字搬上屏幕，<br>而是帮观众少想一步。</p>
+      <p class="t-small" style="margin-top:28px;">—— 设计原则</p>
+    </div>
+  </section>
+
+  <!-- 12 表格 table -->
+  <section class="slide" data-layout="table">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="t-kicker">对照表</div>
+        <h2 class="t-h1">三套主题怎么选</h2>
+      </div>
+      <table class="table">
+        <thead><tr><th>主题</th><th>气质</th><th>适合场景</th><th>背景</th></tr></thead>
+        <tbody>
+          <tr><td>paper 极简白</td><td>克制、专业</td><td>汇报、复盘、咨询</td><td>纯白</td></tr>
+          <tr><td>nebula 暗黑科技</td><td>未来感、冲击力</td><td>发布会、技术分享</td><td>深色光晕</td></tr>
+          <tr><td>sprout 童趣教育</td><td>亲切、活泼</td><td>中小学课件、科普</td><td>浅蓝圆点</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 13 结尾 closing -->
+  <section class="slide" data-layout="closing">
+    <div class="pad center-all">
+      <h2 class="t-display">谢谢观看</h2>
+      <p class="t-lead" style="margin-top:20px;">按 O 打开总览 · 按 N 查看备注 · 按 F 全屏</p>
+    </div>
+  </section>
+
+</div>
+<script src="../engine/charts.js"></script>
+<script src="../engine/runtime.js"></script>
+</body>
+</html>

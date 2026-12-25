@@ -1,0 +1,16 @@
+/* paper · 极简白 · 适合：企业汇报、学术、咨询、复盘 */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f4f6;
+  --surface-2: #e7e9ee;
+  --text-1: #111318;
+  --text-2: #464b55;
+  --text-3: #8b909a;
+  --accent: #2f5bff;
+  --accent-2: #12b5a5;
+  --accent-ink: #ffffff;
+  --line: #e1e4ea;
+  --c3: #ff8a3d; --c4: #9b6bff; --c5: #f2b705; --c6: #9aa1ad;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(17, 19, 24, .08);
+}

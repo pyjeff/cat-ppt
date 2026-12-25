@@ -1,0 +1,26 @@
+/* sprout · 童趣教育 · 适合：中小学课件、科普、亲子、培训 */
+:root {
+  --bg: #f2f8ff;
+  --surface: #ffffff;
+  --surface-2: #e2efff;
+  --text-1: #1d2b4f;
+  --text-2: #42507a;
+  --text-3: #8592b5;
+  --accent: #ff7a2f;
+  --accent-2: #2fb37a;
+  --accent-ink: #ffffff;
+  --line: #d3e2f7;
+  --c1: #ff7a2f; --c2: #2fb37a; --c3: #3d8bff; --c4: #ffc22e; --c5: #c56bff; --c6: #8592b5;
+  --radius: 28px;
+  --radius-sm: 18px;
+  --shadow: 0 8px 0 rgba(29, 43, 79, .08);
+}
+.card { border: 3px solid var(--line); }
+.t-display, .t-h1 { letter-spacing: .02em; }
+/* 装饰圆点背景（进底图） */
+.slide {
+  background:
+    radial-gradient(circle at 92% 12%, #ffe1cc 0 90px, transparent 91px),
+    radial-gradient(circle at 6% 92%, #d6f3e6 0 120px, transparent 121px),
+    var(--bg);
+}

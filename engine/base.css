@@ -1,0 +1,207 @@
+/* ==========================================================================
+   ppt-forge · base.css
+   画布 1280×720（= PPTX 宽屏 13.333in × 7.5in，1px = 0.75pt）
+   主题只覆盖 :root 变量，不改这里的结构。
+   ========================================================================== */
+
+:root {
+  /* 颜色 */
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  --surface-2: #e9ebef;
+  --text-1: #15171c;
+  --text-2: #4a4f5a;
+  --text-3: #8a909c;
+  --accent: #2f5bff;
+  --accent-2: #00b3a4;
+  --accent-ink: #ffffff;
+  --line: #dfe2e8;
+  /* 图表色板（按顺序取） */
+  --c1: var(--accent); --c2: var(--accent-2); --c3: #ff8a3d;
+  --c4: #a35cff; --c5: #f0b400; --c6: #8a909c;
+  /* 形状 */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 24px rgba(20, 24, 40, .08);
+  /* 字体：第一个字体名会写进 PPTX，务必是常见系统字体 */
+  --font-head: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-num: "Bahnschrift", "DIN Alternate", "Microsoft YaHei", sans-serif;
+  /* 版心 */
+  --pad-x: 88px;
+  --pad-y: 72px;
+  /* 画布（96px = 1 英寸）：16:9 默认；<html data-ratio="3:4|9:16|1:1"> 切换 */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+html[data-ratio="3:4"]  { --slide-w: 720px; --slide-h: 960px;  --pad-x: 56px; --pad-y: 64px; }
+html[data-ratio="9:16"] { --slide-w: 720px; --slide-h: 1280px; --pad-x: 56px; --pad-y: 72px; }
+html[data-ratio="1:1"]  { --slide-w: 960px; --slide-h: 960px;  --pad-x: 72px; --pad-y: 72px; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0e0f12;
+  font-family: var(--font-body);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ---------- 舞台与画布 ---------- */
+.deck-stage { position: fixed; inset: 0; display: grid; place-items: center; }
+.deck { position: relative; width: var(--slide-w); height: var(--slide-h); transform-origin: center center; }
+.slide {
+  position: absolute; inset: 0;
+  width: var(--slide-w); height: var(--slide-h);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-1);
+  display: none;
+}
+.slide.is-active { display: block; }
+.slide > .pad { position: absolute; inset: 0; padding: var(--pad-y) var(--pad-x); display: flex; flex-direction: column; }
+
+/* 导出/截图模式：所有页纵向平铺，不缩放 */
+html.is-export body { background: #ffffff; overflow: visible; height: auto; }
+html.is-export .deck-stage { position: static; display: block; }
+html.is-export .deck { transform: none !important; height: auto; }
+html.is-export .slide { display: block; position: relative; margin: 0 0 40px 0; }
+html.is-export .deck-chrome { display: none !important; }
+html.is-export * { animation: none !important; transition: none !important; }
+
+/* ---------- 字号阶梯（最小 14px，对应 PPT 10.5pt） ---------- */
+.t-kicker  { font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.t-display { font-family: var(--font-head); font-size: 76px; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.t-h1      { font-family: var(--font-head); font-size: 48px; font-weight: 800; line-height: 1.2; }
+.t-h2      { font-family: var(--font-head); font-size: 34px; font-weight: 700; line-height: 1.3; }
+.t-h3      { font-family: var(--font-head); font-size: 24px; font-weight: 700; line-height: 1.35; }
+.t-lead    { font-size: 24px; line-height: 1.6; color: var(--text-2); }
+.t-body    { font-size: 20px; line-height: 1.65; color: var(--text-2); }
+.t-small   { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+.t-caption { font-size: 14px; line-height: 1.5; color: var(--text-3); }
+.t-num     { font-family: var(--font-num); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.t-accent  { color: var(--accent); }
+.t-muted   { color: var(--text-3); }
+.t-center  { text-align: center; }
+
+/* ---------- 布局原语 ---------- */
+.stack   { display: flex; flex-direction: column; gap: var(--gap, 16px); }
+.row     { display: flex; align-items: center; gap: var(--gap, 16px); }
+.grow    { flex: 1; min-height: 0; }
+.grid-2  { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap, 32px); }
+.grid-3  { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap, 28px); }
+.grid-4  { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap, 24px); }
+.split   { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.split.wide-left  { grid-template-columns: 1.3fr 1fr; }
+.split.wide-right { grid-template-columns: 1fr 1.3fr; }
+.mt-auto { margin-top: auto; }
+.center-all { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+/* 页面标题区：所有内容页统一位置 */
+.slide-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+
+/* ---------- 组件 ---------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card.raised { background: var(--bg); box-shadow: var(--shadow); }
+.card.outline { background: transparent; border: 2px solid var(--line); }
+.card.accent { background: var(--accent); color: var(--accent-ink); }
+.card.accent .t-body, .card.accent .t-small, .card.accent .t-h3 { color: var(--accent-ink); }
+
+.pill {
+  display: inline-block; align-self: flex-start;
+  padding: 6px 16px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 15px; font-weight: 700; line-height: 1.4;
+}
+.pill.soft { background: var(--surface-2); color: var(--text-2); }
+
+/* 图标圆：里面放 1-2 个字或数字（真实元素，不用 ::before 文字） */
+.badge {
+  width: 56px; height: 56px; border-radius: 50%; flex: none;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-num); font-size: 24px; font-weight: 700;
+}
+.badge.soft { background: var(--surface-2); color: var(--accent); }
+
+/* 列表：圆点用 ::before 的背景色画（会进底图），文字保持可编辑 */
+.list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.list li { position: relative; padding-left: 28px; font-size: 20px; line-height: 1.6; color: var(--text-2); }
+.list li::before {
+  content: ""; position: absolute; left: 4px; top: .62em;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+}
+.list li b { color: var(--text-1); }
+
+/* 大数字 */
+.stat { display: flex; flex-direction: column; gap: 8px; }
+.stat .t-num { font-size: 64px; color: var(--accent); }
+.stat .unit { font-size: 24px; font-weight: 700; margin-left: 4px; }
+
+/* 图片框：比例和裁切由框决定 */
+.img-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); aspect-ratio: var(--img-ratio, 16/10); }
+.img-frame > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos, center); display: block; }
+.img-frame.contain > img { object-fit: contain; }
+.img-frame.fill { aspect-ratio: auto; height: 100%; }
+
+/* 全屏底图：整块进底图（照片 + 遮罩），上面的文字仍可编辑 */
+.bleed { position: absolute; inset: 0; }
+.bleed > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bleed::after { content: ""; position: absolute; inset: 0; background: var(--scrim, linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,0) 100%)); }
+
+/* 图表容器：data-chart 里写 JSON，HTML 端画 SVG，PPTX 端转原生图表 */
+.chart { width: 100%; height: 100%; min-height: 200px; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* 时间线 */
+.timeline { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; position: relative; }
+.timeline .node { display: flex; flex-direction: column; gap: 12px; }
+.timeline .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+.timeline .rail { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--line); }
+
+/* 表格 */
+.table { width: 100%; border-collapse: collapse; font-size: 18px; }
+.table th { text-align: left; font-weight: 700; color: var(--text-1); padding: 14px 16px; background: var(--surface); }
+.table td { padding: 14px 16px; color: var(--text-2); border-bottom: 1px solid var(--line); }
+
+/* 页脚（每页可选） */
+.foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 28px; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-3); }
+
+/* 演讲者备注：永不显示在页面上 */
+.notes { display: none !important; }
+
+/* ---------- 放映界面（导出时隐藏） ---------- */
+.deck-chrome { position: fixed; z-index: 50; font: 13px/1.4 "Microsoft YaHei", sans-serif; color: #c9ccd3; }
+.deck-progress { left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.08); }
+.deck-progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.deck-counter { right: 16px; bottom: 12px; opacity: .55; }
+.deck-notes { left: 50%; bottom: 20px; transform: translateX(-50%); width: min(900px, 90vw); max-height: 40vh; overflow: auto; padding: 16px 20px; border-radius: 12px; background: rgba(18,20,26,.94); color: #e8eaee; font-size: 16px; line-height: 1.7; display: none; white-space: pre-wrap; }
+.deck-notes.is-open { display: block; }
+html.is-overview .deck-stage { position: static; display: block; overflow: auto; height: 100vh; padding: 24px; }
+html.is-overview body { overflow: auto; }
+html.is-overview .deck { transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(auto-fill, 320px); gap: 16px; justify-content: center; }
+html.is-overview .slide { display: block; position: relative; zoom: .25; cursor: pointer; outline: 4px solid transparent; }
+html.is-overview .slide.is-active { outline-color: var(--accent); }
+
+/* ---------- 入场动画（仅放映时） ---------- */
+html:not(.is-export) .slide.is-active [data-anim] { animation: pf-in .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+html:not(.is-export) .slide.is-active [data-anim="zoom"] { animation-name: pf-zoom; }
+html:not(.is-export) .slide.is-active [data-anim="fade"] { animation-name: pf-fade; }
+@keyframes pf-in   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pf-zoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes pf-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: #fff; }
+  .deck-stage { position: static; display: block; }
+  .deck { transform: none !important; height: auto; }
+  .slide { display: block; position: relative; page-break-after: always; }
+  .deck-chrome { display: none !important; }
+}
